@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repeatly | Smart Schedule Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <div>
+                <h2>Repeatly</h2>
+                <small>SMART PLANNER</small>
+            </div>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <a class="nav-item active" href="#dashboard">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a class="nav-item" href="#generator">
+            <span>✧</span> Schedule Generator
+        </a>
+
+        <a class="nav-item" href="#upcoming">
+            <span>☷</span> My Checklist
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="tip-card">
+                <div class="tip-icon">✦</div>
+                <h3>Stay consistent!</h3>
+                <p>Small tasks completed regularly create big results.</p>
+            </div>
+            <small>REPEATLY • VERSION 2.0</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL PRODUCTIVITY SPACE</p>
+                <h1>Schedule Dashboard</h1>
+                <p class="subtitle">Plan smarter. Stay organized. Keep progressing.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">R</div>
+                <div>
+                    <strong>My Workspace</strong>
+                    <small>Personal Planner</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- STATS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Scheduled</span>
+                    <span class="stat-icon purple">▦</span>
+                </div>
+                <h2 id="totalCount">0</h2>
+                <small>Generated occurrences</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2 id="completedCount">0</h2>
+                <small>Tasks checked off</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Remaining</span>
+                    <span class="stat-icon orange">◷</span>
+                </div>
+                <h2 id="remainingCount">0</h2>
+                <small>Still to be completed</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Progress</span>
+                    <span class="stat-icon pink">↗</span>
+                </div>
+                <h2 id="progressText">0%</h2>
+                <small>Overall completion</small>
+            </div>
+
+        </section>
+
+        <!-- GENERATOR -->
+        <section class="panel generator-panel" id="generator">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">SMART GENERATOR</span>
+                    <h2>Create a recurring schedule</h2>
+                    <p>Describe your routine in plain English.</p>
+                </div>
+                <div class="heading-icon">✧</div>
+            </div>
+
+            <form id="scheduleForm">
+
+                <label for="scheduleInput">Schedule description</label>
+
+                <textarea id="scheduleInput"
+                    placeholder="Example: Every Mon and Thu at 6pm until 30 Jan 2027"
+                    required></textarea>
+
+                <div class="examples">
+                    <span>Try:</span>
+                    <button type="button" class="example-btn"
+                        data-example="Every day at 9am">Daily</button>
+                    <button type="button" class="example-btn"
+                        data-example="Every Mon and Thu at 6pm">Weekly</button>
+                    <button type="button" class="example-btn"
+                        data-example="Every 31st at 10am">Monthly</button>
+                    <button type="button" class="example-btn"
+                        data-example="Every Friday at 5:30pm until 30 Jan 2027">With end date</button>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="startDate">Start / Meeting date</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="count">Number of occurrences</label>
+                        <input type="number" id="count"
+                            value="10" min="1" max="100" required>
+                    </div>
+
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="primary-btn">
+                        ✧ Generate Schedule
+                    </button>
+                    <button type="button" class="reset-btn" id="resetBtn">
+                        ↺ Reset
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="message" class="message" role="status"></div>
+
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="panel progress-panel">
+
+            <div class="progress-header">
+                <div>
+                    <span class="section-tag">YOUR PERFORMANCE</span>
+                    <h2>Schedule completion</h2>
+                </div>
+                <strong id="progressLabel">0% completed</strong>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+            <div class="progress-footer">
+                <span id="progressDetail">0 of 0 completed</span>
+                <span>Keep going! ✨</span>
+            </div>
+
+        </section>
+
+        <!-- UPCOMING TABLE -->
+        <section class="panel schedule-panel" id="upcoming">
+
+            <div class="schedule-heading">
+                <div>
+                    <span class="section-tag">YOUR ROUTINE</span>
+                    <h2>Upcoming Schedule</h2>
+                    <p>Track every occurrence and mark it complete.</p>
+                </div>
+
+                <div class="export-buttons">
+                    <button id="copyBtn" class="secondary-btn">
+                        ▣ Copy
+                    </button>
+                    <button id="csvBtn" class="secondary-btn">
+                        ↓ CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-toolbar">
+                <input type="search" id="searchInput"
+                    placeholder="⌕ Search date or weekday...">
+
+                <select id="filterStatus">
+                    <option value="all">All tasks</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DONE</th>
+                            <th>NO.</th>
+                            <th>DATE</th>
+                            <th>DAY</th>
+                            <th>TIME</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="result">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <div class="empty-icon">📅</div>
+                                <strong>No schedules yet</strong>
+                                <p>Create your first recurring schedule above.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="tableSummary">0 schedules</span>
+                <span>Tick the checkbox to complete a task.</span>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            Made with ♥ for smarter planning · Repeatly
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
